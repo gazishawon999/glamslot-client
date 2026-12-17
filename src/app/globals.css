@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #f7f3ee;
+  --color-paper-warm: #efe8df;
+  --color-cream: #fbf8f4;
+  --color-cream-section: #f3ece4;
+  --color-cream-dim: #d8cfc4;
+  --color-cream-muted: #d2c7ba;
+  --color-ink: #1f1b18;
+  --color-ink-soft: #2b2622;
+  --color-ink-mid: #3f3a35;
+  --color-dark-panel: #262220;
+  --color-muted: #5f5751;
+  --color-faint: #8a7f76;
+  --color-taupe: #7a7169;
+  --color-taupe-deep: #6b635c;
+  --color-accent: #8a6a4f;
+  --color-accent-deep: #75573f;
+  --color-accent-soft: #d8c8b8;
+  --color-sand: #d9cdc0;
+  --color-sand-panel: #e8ddd1;
+  --color-sand-soft: #f1e9e0;
+  --color-sand-dot: #c8b8a7;
+  --color-sand-num: #c9b7a3;
+  --color-sand-hover: #e6d2bd;
+  --color-error: #8f2d26;
+  --color-success: #66785a;
+  --color-warning: #a66a1f;
+  --color-line: rgb(43 38 34 / 0.12);
+  --color-line-strong: rgb(43 38 34 / 0.2);
+  --color-line-faint: rgb(43 38 34 / 0.06);
+
+  --shadow-warm: 0 24px 60px -24px rgb(43 38 34 / 0.22);
+  --shadow-warm-sm: 0 12px 32px -16px rgb(43 38 34 / 0.18);
+}
+
 :root {
   --paper: #f7f3ee;
   --paper-warm: #efe8df;
@@ -17,6 +52,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -26,15 +62,16 @@ body {
   font-family: var(--font-body), "Segoe UI", sans-serif;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
+  touch-action: manipulation;
+}
+
+main[id] {
+  scroll-margin-top: 6rem;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-}
-
-img {
-  display: block;
 }
 
 ::selection {
@@ -69,6 +106,75 @@ img {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.62);
   backdrop-filter: blur(6px);
+}
+
+/* React Toastify — GlamSlot branded appearance */
+.Toastify__toast-container {
+  z-index: 9999;
+}
+
+.Toastify__toast {
+  background: #fffdf9;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 20px 44px -18px rgb(43 38 34 / 0.35);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  min-height: 0;
+  padding: 0.875rem 1rem;
+}
+
+.Toastify__toast-body {
+  margin: 0;
+  padding: 0;
+  font-weight: 550;
+}
+
+.Toastify__progress-bar {
+  background: var(--accent);
+  height: 3px;
+}
+
+.Toastify__toast--success .Toastify__toast-icon svg {
+  fill: #66785a;
+}
+
+.Toastify__toast--error .Toastify__toast-icon svg {
+  fill: #8f2d26;
+}
+
+.Toastify__toast--warning .Toastify__toast-icon svg {
+  fill: #a66a1f;
+}
+
+.Toastify__toast--info .Toastify__toast-icon svg {
+  fill: #8a6a4f;
+}
+
+.Toastify__close-button {
+  color: var(--ink-muted);
+  opacity: 0.75;
+  align-self: center;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1;
+  color: var(--ink);
+}
+
+.Toastify__close-button:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+@media (max-width: 480px) {
+  .Toastify__toast-container {
+    padding: 0 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

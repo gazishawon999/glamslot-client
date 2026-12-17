@@ -3,16 +3,30 @@ import { ButtonLink } from "@/components/ui/button";
 
 export default function PagePlaceholder({ eyebrow, title, description }) {
   return (
-    <Container className="py-20 sm:py-28">
-      <div className="max-w-2xl rounded-[2rem] border border-[#2b2622]/10 bg-white/60 p-8 sm:p-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8a6a4f]">{eyebrow}</p>
-        <h1 className="mt-5 font-display text-4xl leading-tight text-[#1f1b18] sm:text-5xl">{title}</h1>
-        <p className="mt-5 text-base leading-8 text-[#5f5751]">{description}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="/" variant="secondary">Back to home</ButtonLink>
-          <ButtonLink href="/services" variant="primary">Browse services</ButtonLink>
+    <section aria-labelledby="page-placeholder-title" className="bg-paper">
+      <Container className="py-20 sm:py-28">
+        <div className="max-w-2xl">
+          <div className="flex items-center gap-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-accent">{eyebrow}</p>
+            <span className="h-px w-12 bg-accent/40" aria-hidden="true" />
+          </div>
+          <h1
+            id="page-placeholder-title"
+            className="mt-6 font-display text-4xl leading-tight text-balance text-ink sm:text-5xl"
+          >
+            {title}
+          </h1>
+          <p className="mt-6 max-w-xl text-base leading-8 text-muted sm:text-lg">{description}</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <ButtonLink href="/" variant="secondary">
+              Back to home
+            </ButtonLink>
+            <ButtonLink href="/services" variant="primary">
+              Browse services
+            </ButtonLink>
+          </div>
         </div>
-      </div>
-    </Container>
+      </Container>
+    </section>
   );
 }

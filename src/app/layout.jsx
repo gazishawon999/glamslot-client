@@ -2,6 +2,8 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
+import ToastHost from "@/components/providers/ToastHost";
+import AuthProvider from "@/components/providers/AuthProvider";
 
 const display = Cormorant_Garamond({
   variable: "--font-display",
@@ -27,17 +29,20 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} h-full`}>
-      <body className="min-h-full bg-[#f7f3ee] text-[#1f1b18] antialiased">
+      <body className="min-h-full bg-paper text-ink antialiased">
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <div className="flex min-h-screen flex-col">
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </div>
+        <AuthProvider>
+          <ToastHost />
+          <div className="flex min-h-screen flex-col">
+              <Navbar />
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+          </div>
+        </AuthProvider>
       </body>
     </html>
   );

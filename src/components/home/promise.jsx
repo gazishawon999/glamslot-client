@@ -19,32 +19,32 @@ const steps = [
 
 export default function PromiseSection() {
   return (
-    <section className="bg-[#1f1b18] py-20 text-[#f7f3ee] sm:py-24">
+    <section className="bg-ink py-20 text-paper sm:py-24">
       <Container className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
         <div>
           <SectionHeading
             eyebrow="The GlamSlot experience"
             title="A calmer way to book beauty."
             description="We believe appointments should feel as considered as the service itself. GlamSlot is designed to make booking simple, transparent, and welcoming."
-            className="[&_p]:text-[#d8cfc4] [&_h2]:text-[#f7f3ee] [&_.text-\[\#5f5751\]]:text-[#d2c7ba]"
+            tone="dark"
           />
-          <p className="mt-8 max-w-xl text-base leading-8 text-[#d2c7ba]">
+          <p className="mt-8 max-w-xl text-base leading-8 text-cream-muted">
             From first browse to final confirmation, every step is built to feel effortless for
             customers and clear for salon teams.
           </p>
           <div className="mt-10">
-            <ButtonLink href="/sign-up" variant="secondary" className="border-[#f7f3ee]/30 text-[#f7f3ee] hover:border-[#e6d2bd] hover:text-[#e6d2bd]">
+            <ButtonLink href="/sign-up" variant="secondary" className="border-paper/30 text-paper hover:border-sand-hover hover:text-sand-hover">
               Begin with GlamSlot
             </ButtonLink>
           </div>
         </div>
 
-        <div className="grid gap-px overflow-hidden rounded-[1.75rem] border border-[#f7f3ee]/10 bg-[#f7f3ee]/10 sm:grid-cols-3">
+        <div className="grid gap-px overflow-hidden rounded-[1.75rem] border border-paper/10 bg-paper/10 sm:grid-cols-3">
           {steps.map((step, index) => (
-            <div key={step.title} className="bg-[#262220] p-7">
-              <p className="text-xs uppercase tracking-[0.24em] text-[#c9b7a3]">0{index + 1}</p>
-              <h3 className="mt-8 font-display text-2xl text-[#f7f3ee]">{step.title}</h3>
-              <p className="mt-4 text-sm leading-7 text-[#d2c7ba]">{step.text}</p>
+            <div key={step.title} className="bg-dark-panel p-7">
+              <p className="text-xs uppercase tracking-[0.24em] text-sand-num">0{index + 1}</p>
+              <h3 className="mt-8 font-display text-2xl text-paper">{step.title}</h3>
+              <p className="mt-4 text-sm leading-7 text-cream-muted">{step.text}</p>
             </div>
           ))}
         </div>

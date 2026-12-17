@@ -4,7 +4,7 @@ import { serviceCategories } from "@/constants/home";
 
 export default function Categories() {
   return (
-    <section className="bg-[#f3ece4] py-20 sm:py-24" aria-labelledby="categories-heading">
+    <section className="bg-cream-section py-20 sm:py-24" aria-labelledby="categories-heading">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <SectionHeading
@@ -16,16 +16,16 @@ export default function Categories() {
             {serviceCategories.map((category, index) => (
               <div
                 key={category.name}
-                className="rounded-[1.5rem] border border-[#2b2622]/10 bg-[#fbf8f4] p-6"
+                className="rounded-[1.5rem] border border-line bg-cream p-6"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="font-display text-2xl text-[#c9b7a3]">0{index + 1}</span>
-                  <span className="h-px flex-1 bg-[#2b2622]/10" aria-hidden="true" />
+                  <span className="font-display text-2xl text-sand-num">0{index + 1}</span>
+                  <span className="h-px flex-1 bg-line" aria-hidden="true" />
                 </div>
-                <h3 className="mt-6 text-xl font-medium tracking-[-0.01em] text-[#1f1b18]">
+                <h3 className="mt-6 text-xl font-medium tracking-[-0.01em] text-ink">
                   {category.name}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-[#5f5751]">{category.description}</p>
+                <p className="mt-3 text-sm leading-7 text-muted">{category.description}</p>
               </div>
             ))}
           </div>
