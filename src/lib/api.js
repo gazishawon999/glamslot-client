@@ -103,3 +103,55 @@ export async function apiFetch(path, { method = "GET", body, auth = true } = {})
 
   return payload;
 }
+
+async function rawUpload(path, formData, token) {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: formData,
+  });
+
+  let payload = null;
+  try {
+    payload = await response.json();
+  } catch {
+    payload = null;
+  }
+
+  return { status: response.status, payload };
+}
+
+export async function apiUpload(path, formData, { auth = true } = {}) {
+  let token = null;
+
+  if (auth) {
+    token = await getAccessToken();
+  }
+
+  let { status, payload } = await rawUpload(path, formData, token);
+
+  if (auth && status === 401) {
+    try {
+      const freshToken = await getAccessToken({ forceRefresh: true });
+      const retry = await rawUpload(path, formData, freshToken);
+      status = retry.status;
+      payload = retry.payload;
+    } catch {
+      clearAccessTokenCache();
+      throw new ApiError(payload?.message || "Your session has expired. Please sign in again.", 401);
+    }
+  }
+
+  if (status >= 400) {
+    throw new ApiError(
+      payload?.message || "Upload failed. Please try again.",
+      status,
+      payload?.errors ?? [],
+    );
+  }
+
+  return payload;
+}

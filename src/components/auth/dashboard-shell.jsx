@@ -54,7 +54,12 @@ export default function DashboardShell({ kind = "customer" }) {
         ) : null}
 
         <div className="mt-10 flex flex-wrap gap-3">
-          <ButtonLink href="/services" variant="primary">
+          {kind === "admin" ? (
+            <ButtonLink href="/dashboard/admin/services" variant="primary">
+              Manage services
+            </ButtonLink>
+          ) : null}
+          <ButtonLink href="/services" variant={kind === "admin" ? "secondary" : "primary"}>
             Browse services
           </ButtonLink>
           <ButtonLink href="/" variant="secondary">

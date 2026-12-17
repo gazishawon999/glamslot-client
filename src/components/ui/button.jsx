@@ -7,6 +7,7 @@ const variants = {
   primary: "bg-ink-soft text-paper hover:bg-accent",
   secondary: "border border-line-strong bg-transparent text-ink-soft hover:border-accent hover:text-accent",
   ghost: "px-3 py-2 text-ink-soft hover:bg-line-faint",
+  danger: "bg-error text-paper hover:brightness-95",
 };
 
 function classes(variant, className) {

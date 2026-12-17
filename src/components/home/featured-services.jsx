@@ -1,9 +1,50 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
-import { ButtonLink } from "@/components/ui/button";
-import { featuredServicePlaceholders } from "@/constants/home";
+import { Button, ButtonLink } from "@/components/ui/button";
+import ServiceCard from "@/components/services/service-card";
+import { getFeaturedServices } from "@/lib/services-api";
+
+function FeaturedSkeleton() {
+  return (
+    <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
+      {Array.from({ length: 3 }).map((_, index) => (
+        <div key={index} className="overflow-hidden rounded-[1.75rem] border border-line bg-cream">
+          <div className="aspect-[4/3] animate-pulse bg-sand-panel" />
+          <div className="space-y-3 p-6">
+            <div className="h-3 w-24 animate-pulse rounded-full bg-line" />
+            <div className="h-6 w-3/4 animate-pulse rounded-full bg-line" />
+            <div className="h-4 w-full animate-pulse rounded-full bg-line-faint" />
+            <div className="h-4 w-5/6 animate-pulse rounded-full bg-line-faint" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function FeaturedServices() {
+  const [state, setState] = useState({ status: "loading", services: [], error: null });
+  const [retryKey, setRetryKey] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const services = await getFeaturedServices();
+        if (!cancelled) setState({ status: "success", services, error: null });
+      } catch (error) {
+        if (!cancelled) setState({ status: "error", services: [], error });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [retryKey]);
+
   return (
     <section className="bg-cream py-20 sm:py-24" aria-labelledby="featured-services-heading">
       <Container>
@@ -11,49 +52,47 @@ export default function FeaturedServices() {
           <SectionHeading
             eyebrow="Featured services"
             title="Signature treatments, selected with care."
-            description="A glimpse of the services you will be able to book. Live, active offerings from the salon catalog will appear here once connected."
+            description="A glimpse of the services you will be able to book."
           />
           <ButtonLink href="/services" variant="secondary" className="self-start">
             View all services
           </ButtonLink>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {featuredServicePlaceholders.map((service) => (
-            <article
-              key={service.name}
-              className="group flex h-full flex-col rounded-[1.75rem] border border-line bg-white/70 p-7 transition duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_20px_50px_rgba(43,38,34,0.06)]"
+        {state.status === "loading" ? (
+          <FeaturedSkeleton />
+        ) : state.status === "error" ? (
+          <div className="mt-12 rounded-[1.75rem] border border-line bg-paper/70 p-10 text-center">
+            <h3 className="font-display text-2xl text-ink">Featured services could not be loaded.</h3>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted">
+              {state.error?.message || "Something went wrong while fetching featured services."}
+            </p>
+            <Button
+              type="button"
+              variant="secondary"
+              className="mt-6"
+              onClick={() => {
+                setState({ status: "loading", services: [], error: null });
+                setRetryKey((k) => k + 1);
+              }}
             >
-              <div className="flex items-start justify-between gap-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-                  {service.category}
-                </p>
-                <span className="rounded-full bg-sand-soft px-3 py-1 text-[11px] tracking-[0.08em] text-accent-deep">
-                  Preview
-                </span>
-              </div>
-              <h3 className="mt-6 font-display text-2xl leading-tight text-ink">{service.name}</h3>
-              <p className="mt-4 text-sm leading-7 text-muted">{service.note}</p>
-              <div className="mt-8 flex items-center gap-4 border-t border-line pt-5 text-sm text-ink-mid tabular-nums">
-                <span>{service.duration}</span>
-                <span className="h-1 w-1 rounded-full bg-sand-dot" aria-hidden="true" />
-                <span>{service.price}</span>
-              </div>
-              <div className="mt-8">
-                <span className="inline-flex items-center text-sm font-medium text-ink-soft transition group-hover:text-accent">
-                  Details available soon
-                  <svg viewBox="0 0 24 24" className="ml-2 h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-5 5 5-5 5" />
-                  </svg>
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <p className="mt-8 text-sm leading-7 text-taupe-deep">
-          The assignment requires at least six active featured services from the database on the final home page. This foundation keeps that section ready for live data integration.
-        </p>
+              Try again
+            </Button>
+          </div>
+        ) : state.services.length === 0 ? (
+          <p className="mt-12 rounded-[1.75rem] border border-line bg-paper/70 p-10 text-center text-sm leading-7 text-muted">
+            Featured services will appear here once the salon catalog is live.{" "}
+            <Link href="/services" className="font-medium text-accent-deep underline-offset-4 hover:underline">
+              Browse services
+            </Link>
+          </p>
+        ) : (
+          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {state.services.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </div>
+        )}
       </Container>
     </section>
   );
