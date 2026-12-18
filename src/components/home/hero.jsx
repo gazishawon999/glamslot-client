@@ -2,6 +2,7 @@ import Image from "next/image";
 import Container from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { experienceHighlights } from "@/constants/home";
+import HeroSignupLink from "@/components/home/hero-signup-link";
 
 export default function Hero() {
   return (
@@ -25,9 +26,7 @@ export default function Hero() {
             <ButtonLink href="/services" variant="primary">
               Explore Services
             </ButtonLink>
-            <ButtonLink href="/sign-up" variant="secondary">
-              Create an account
-            </ButtonLink>
+            <HeroSignupLink />
           </div>
 
           <dl className="mt-14 grid gap-6 border-t border-line pt-8 sm:grid-cols-3">
