@@ -7,9 +7,11 @@
 </p>
 
 <p align="center">
-  <a href="https://glamslot-client-alpha.vercel.app/">Live Website</a> ·
-  <a href="https://github.com/gazishawon999/glamslot-client">GitHub Repository</a> ·
-  <a href="https://glamslot-server.onrender.com/api/health">API Health</a> ·
+  <a href="https://glamslot-client-alpha.vercel.app/" target="_blank" rel="noopener noreferrer">Live Website</a> ·
+  <a href="https://github.com/gazishawon999/glamslot-client" target="_blank" rel="noopener noreferrer">Client Repository</a> ·
+  <a href="https://github.com/gazishawon999/glamslot-server" target="_blank" rel="noopener noreferrer">Server Repository</a>
+  <br />
+  <a href="https://glamslot-server.onrender.com/api/health" target="_blank" rel="noopener noreferrer">API Health Check</a> ·
   <a href="docs/Assignment-Requirements.pdf">Assignment Requirements</a>
 </p>
 
@@ -25,19 +27,21 @@ This repository contains the **frontend application** of GlamSlot. It communicat
 
 ## Live Deployment
 
-| Application           | URL                                                                 |
-| --------------------- | ------------------------------------------------------------------- |
-| **Live Website**      | [GlamSlot](https://glamslot-client-alpha.vercel.app/)               |
-| **GitHub Repository** | [glamslot-client](https://github.com/gazishawon999/glamslot-client) |
-| **Backend API**       | [GlamSlot API](https://glamslot-server.onrender.com)                |
-| **API Health Check**  | [Check API Status](https://glamslot-server.onrender.com/api/health) |
+| Application      | URL                                                                 |
+| ---------------- | ------------------------------------------------------------------- |
+| Frontend         | [GlamSlot Live Website](https://glamslot-client-alpha.vercel.app/)  |
+| Backend API      | [GlamSlot API](https://glamslot-server.onrender.com)                |
+| API Health Check | [Check API Status](https://glamslot-server.onrender.com/api/health) |
+| Client GitHub    | [glamslot-client](https://github.com/gazishawon999/glamslot-client) |
+| Server GitHub    | [glamslot-server](https://github.com/gazishawon999/glamslot-server) |
 
 ### Deployment Architecture
 
-- **Frontend:** Vercel
-- **Backend:** Render
-- **Database:** MongoDB Atlas
-- **Payment Gateway:** Stripe Checkout
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+- Payment Gateway: Stripe Checkout
+- Image Hosting: ImgBB
 
 ## Original Assignment Reference
 
@@ -147,29 +151,17 @@ glamslot-client/
 
 ### Prerequisites
 
-Before running the project locally, make sure you have:
-
 - Node.js (a current LTS release is recommended).
 - npm.
 - The GlamSlot backend API running locally or a deployed API endpoint.
 
 ### Installation
 
-Clone the repository:
+Clone the client repository:
 
 ```bash
 git clone https://github.com/gazishawon999/glamslot-client.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd glamslot-client
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
@@ -179,27 +171,41 @@ Create your local environment file:
 Copy-Item .env.example .env.local
 ```
 
-Update `.env.local` with the appropriate API configuration.
+Configure the environment variables before starting the application.
 
 ### Environment Variables
 
 The frontend reads API configuration from `src/lib/env.js`.
 
+Create a `.env.local` file in the client project root:
+
+```env
+# Backend API URL (local development)
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+
+# Optional API URL fallback
+# NEXT_PUBLIC_API_BASE_URL=http://localhost:5000/api
+
+# Optional Better Auth endpoint override
+# NEXT_PUBLIC_AUTH_BASE_URL=http://localhost:5000/api/auth
+```
+
 | Variable                    | Required    | Description                              |
 | --------------------------- | ----------- | ---------------------------------------- |
-| `NEXT_PUBLIC_API_URL`       | Recommended | API base URL, including `/api`.          |
+| `NEXT_PUBLIC_API_URL`       | Recommended | Backend API base URL, including `/api`.  |
 | `NEXT_PUBLIC_API_BASE_URL`  | Optional    | Fallback API base URL.                   |
 | `NEXT_PUBLIC_AUTH_BASE_URL` | Optional    | Overrides the Better Auth endpoint base. |
 
-**Local development example:**
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
-```
-
 If no API variables are configured, the application falls back to `http://localhost:5000/api`.
 
-**Important:** Never store private API keys, passwords, OAuth secrets, or other sensitive credentials in frontend environment variables.
+**Important Security Notes:**
+
+- The frontend only requires public API configuration values.
+- Do not put MongoDB credentials, Google OAuth secrets, Stripe secret keys, Stripe webhook secrets, or ImgBB API keys in the client environment file.
+- All private credentials must be configured in the backend environment.
+- Never commit `.env.local` or any file containing real credentials to GitHub.
+
+For backend environment configuration and required secrets, see the [Server Repository](https://github.com/gazishawon999/glamslot-server).
 
 ### Run Locally
 
@@ -294,7 +300,7 @@ NEXT_PUBLIC_API_URL=https://glamslot-client-alpha.vercel.app/api
 API_PROXY_DESTINATION=https://glamslot-server.onrender.com
 ```
 
-The `next.config.mjs` rewrite configuration forwards `/api/*` requests to the deployed backend.
+The `next.config.mjs` rewrite configuration forwards `/api/*` requests to the API server.
 
 The Stripe webhook must be configured directly on the backend host, not through the frontend proxy.
 
@@ -317,6 +323,12 @@ For production deployment, ensure that:
 | Stripe payment verification fails | Check backend payment configuration and webhook delivery.                             |
 | Port 3000 is already in use       | Run `npm run dev -- -p 3001`.                                                         |
 | Production build fails            | Run `npm run lint` and `npm run build` to inspect errors.                             |
+
+## Related Repository
+
+The backend source code, API implementation, database configuration, and server-side environment setup are maintained separately.
+
+**[GlamSlot Server Repository](https://github.com/gazishawon999/glamslot-server)**
 
 ## License
 
