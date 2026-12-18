@@ -49,3 +49,36 @@ export async function cancelMyAppointment(id) {
   });
   return payload.data?.appointment ?? null;
 }
+
+export async function listAdminAppointments({
+  status = "",
+  date = "",
+  search = "",
+  sort = "newest",
+  page = 1,
+  limit = 10,
+} = {}) {
+  const payload = await apiFetch(
+    withQuery("/admin/appointments", { status, date, search, sort, page, limit }),
+  );
+  return payload.data;
+}
+
+export async function getAdminAppointment(id) {
+  const payload = await apiFetch(`/admin/appointments/${encodeURIComponent(id)}`);
+  return payload.data?.appointment ?? null;
+}
+
+export async function confirmAppointment(id) {
+  const payload = await apiFetch(`/admin/appointments/${encodeURIComponent(id)}/confirm`, {
+    method: "PATCH",
+  });
+  return payload.data?.appointment ?? null;
+}
+
+export async function cancelAdminAppointment(id) {
+  const payload = await apiFetch(`/admin/appointments/${encodeURIComponent(id)}/cancel`, {
+    method: "PATCH",
+  });
+  return payload.data?.appointment ?? null;
+}
