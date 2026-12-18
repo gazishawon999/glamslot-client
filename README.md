@@ -221,7 +221,13 @@ A production deployment needs:
 - A deployed, publicly reachable Express API (the client has no backend of
   its own).
 - Production values: `NEXT_PUBLIC_API_URL=https://<your-production-api-url>/api`
-  set at build time (these variables are inlined by Next.js).
+  set at build time (these variables are inlined by Next.js). When the API is
+  deployed on a separate origin without a custom domain, use the same-origin
+  proxy instead: set `NEXT_PUBLIC_API_URL` to this app's own origin + `/api`
+  and set the build-time `API_PROXY_DESTINATION=https://<your-api-host>`
+  (see `.env.example`); `next.config.mjs` then rewrites `/api/*` to the API so
+  auth cookies stay first-party. The Stripe webhook must still be registered
+  directly on the API host, bypassing the proxy.
 - Server-side `CLIENT_URL` / CORS / Better Auth trusted origins matching this
   app's deployed origin, and the Google OAuth redirect URI updated if Google
   login is enabled.
