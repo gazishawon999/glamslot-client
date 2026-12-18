@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://glamslot-client-alpha.vercel.app/">Live Website</a> ·
+  <a href="https://github.com/gazishawon999/glamslot-client">GitHub Repository</a> ·
   <a href="https://glamslot-server.onrender.com/api/health">API Health</a> ·
   <a href="docs/Assignment-Requirements.pdf">Assignment Requirements</a>
 </p>
@@ -24,18 +25,19 @@ This repository contains the **frontend application** of GlamSlot. It communicat
 
 ## Live Deployment
 
-| Application          | URL                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------- |
-| **Frontend**         | [https://glamslot-client-alpha.vercel.app/](https://glamslot-client-alpha.vercel.app/) |
-| **Backend API**      | [https://glamslot-server.onrender.com](https://glamslot-server.onrender.com)           |
-| **API Health Check** | [Check API Status](https://glamslot-server.onrender.com/api/health)                    |
+| Application           | URL                                                                 |
+| --------------------- | ------------------------------------------------------------------- |
+| **Live Website**      | [GlamSlot](https://glamslot-client-alpha.vercel.app/)               |
+| **GitHub Repository** | [glamslot-client](https://github.com/gazishawon999/glamslot-client) |
+| **Backend API**       | [GlamSlot API](https://glamslot-server.onrender.com)                |
+| **API Health Check**  | [Check API Status](https://glamslot-server.onrender.com/api/health) |
 
-**Deployment Architecture**
+### Deployment Architecture
 
-- Frontend: Vercel
-- Backend: Render
-- Database: MongoDB Atlas
-- Payments: Stripe Checkout
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
+- **Payment Gateway:** Stripe Checkout
 
 ## Original Assignment Reference
 
@@ -153,11 +155,21 @@ Before running the project locally, make sure you have:
 
 ### Installation
 
-Clone the repository and navigate to the client directory:
+Clone the repository:
 
 ```bash
-git clone <your-client-repository-url>
+git clone https://github.com/gazishawon999/glamslot-client.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd glamslot-client
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
