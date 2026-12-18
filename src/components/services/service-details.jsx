@@ -4,11 +4,14 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/container";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { useAuth } from "@/components/providers/AuthProvider";
+import BookingForm from "@/components/appointments/booking-form";
 import { ApiError } from "@/lib/api";
 import { formatDuration, formatPrice, getService } from "@/lib/services-api";
 
 export default function ServiceDetails({ id }) {
+  const { user, isPending } = useAuth();
   const [state, setState] = useState({ status: "loading", service: null, error: null });
   const [retryKey, setRetryKey] = useState(0);
 
@@ -139,13 +142,33 @@ export default function ServiceDetails({ id }) {
               <p className="whitespace-pre-line text-base leading-8 text-muted">{service.description}</p>
             </div>
 
-            <div className="mt-10 rounded-[1.5rem] border border-dashed border-line-strong bg-cream p-7">
-              <h2 className="font-display text-2xl text-ink">Book this service</h2>
-              <p className="mt-3 text-sm leading-7 text-muted">
-                Appointment booking will be available in the next phase. For now, browse the catalog or
-                explore GlamSlot from the home page.
-              </p>
-            </div>
+            {isPending ? (
+              <div className="mt-10 rounded-[1.5rem] border border-dashed border-line-strong bg-cream p-7" aria-busy="true">
+                <div className="h-7 w-44 animate-pulse rounded-full bg-line" />
+                <div className="mt-4 h-4 w-2/3 animate-pulse rounded-full bg-line-faint" />
+              </div>
+            ) : user?.role === "admin" ? (
+              <div className="mt-10 rounded-[1.5rem] border border-line bg-cream p-7">
+                <h2 className="font-display text-2xl text-ink">Book this service</h2>
+                <p className="mt-3 text-sm leading-7 text-muted">
+                  Admins manage the catalog from the admin dashboard and cannot submit customer booking
+                  requests.
+                </p>
+                <ButtonLink href="/dashboard/admin/services" variant="secondary" className="mt-5">
+                  Manage services
+                </ButtonLink>
+              </div>
+            ) : service.status === "active" ? (
+              <BookingForm service={service} />
+            ) : (
+              <div className="mt-10 rounded-[1.5rem] border border-dashed border-line-strong bg-cream p-7">
+                <h2 className="font-display text-2xl text-ink">Book this service</h2>
+                <p className="mt-3 text-sm leading-7 text-muted">
+                  Booking is unavailable for this service right now. Please browse the catalog for other
+                  treatments.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </Container>

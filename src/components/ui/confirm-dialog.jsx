@@ -9,6 +9,7 @@ export default function ConfirmDialog({
   title,
   description,
   confirmLabel = "Delete",
+  loadingLabel = "Deleting…",
   cancelLabel = "Cancel",
   loading = false,
   onConfirm,
@@ -77,7 +78,7 @@ export default function ConfirmDialog({
           <Button type="button" variant="danger" onClick={onConfirm} disabled={loading}>
             {loading ? (
               <>
-                <Spinner /> Deleting…
+                <Spinner /> {loadingLabel}
               </>
             ) : (
               confirmLabel
