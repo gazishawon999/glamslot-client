@@ -65,6 +65,9 @@ export default function DashboardShell({ kind = "customer" }) {
               <ButtonLink href="/dashboard/admin/users" variant="secondary">
                 Manage users
               </ButtonLink>
+              <ButtonLink href="/dashboard/admin/transactions" variant="secondary">
+                Transactions
+              </ButtonLink>
               <ButtonLink href="/dashboard/admin/profile" variant="secondary">
                 Profile
               </ButtonLink>
