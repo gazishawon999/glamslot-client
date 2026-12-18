@@ -104,9 +104,9 @@ export async function apiFetch(path, { method = "GET", body, auth = true } = {})
   return payload;
 }
 
-async function rawUpload(path, formData, token) {
+async function rawUpload(path, formData, token, method = "POST") {
   const response = await fetch(`${API_BASE_URL}${path}`, {
-    method: "POST",
+    method,
     credentials: "include",
     headers: {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -124,19 +124,19 @@ async function rawUpload(path, formData, token) {
   return { status: response.status, payload };
 }
 
-export async function apiUpload(path, formData, { auth = true } = {}) {
+export async function apiUpload(path, formData, { auth = true, method = "POST" } = {}) {
   let token = null;
 
   if (auth) {
     token = await getAccessToken();
   }
 
-  let { status, payload } = await rawUpload(path, formData, token);
+  let { status, payload } = await rawUpload(path, formData, token, method);
 
   if (auth && status === 401) {
     try {
       const freshToken = await getAccessToken({ forceRefresh: true });
-      const retry = await rawUpload(path, formData, freshToken);
+      const retry = await rawUpload(path, formData, freshToken, method);
       status = retry.status;
       payload = retry.payload;
     } catch {

@@ -65,12 +65,20 @@ export default function DashboardShell({ kind = "customer" }) {
               <ButtonLink href="/dashboard/admin/users" variant="secondary">
                 Manage users
               </ButtonLink>
+              <ButtonLink href="/dashboard/admin/profile" variant="secondary">
+                Profile
+              </ButtonLink>
             </>
           ) : (
             <ButtonLink href="/dashboard/customer/appointments" variant="primary">
               My appointments
             </ButtonLink>
           )}
+          {kind !== "admin" ? (
+            <ButtonLink href="/dashboard/customer/profile" variant="secondary">
+              Profile
+            </ButtonLink>
+          ) : null}
           <ButtonLink href="/services" variant="secondary">
             Browse services
           </ButtonLink>
