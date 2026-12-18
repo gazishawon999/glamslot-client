@@ -1,7 +1,7 @@
 const APPOINTMENT_STATUS_STYLES = {
-  pending: "bg-accent/10 text-accent-deep",
-  confirmed: "bg-success/10 text-[#4f6046]",
-  cancelled: "bg-line-faint text-muted",
+  pending: "bg-amber-100 text-amber-800",
+  confirmed: "bg-green-100 text-green-800",
+  cancelled: "bg-red-100 text-red-800",
 };
 
 const APPOINTMENT_STATUS_LABELS = {
@@ -11,8 +11,8 @@ const APPOINTMENT_STATUS_LABELS = {
 };
 
 const PAYMENT_STATUS_STYLES = {
-  unpaid: "bg-line-faint text-muted",
-  paid: "bg-success/10 text-[#4f6046]",
+  unpaid: "bg-slate-200 text-slate-700",
+  paid: "bg-blue-100 text-blue-800",
 };
 
 const PAYMENT_STATUS_LABELS = {
@@ -26,7 +26,7 @@ function humanize(value) {
 }
 
 export function AppointmentStatusBadge({ status }) {
-  const styles = APPOINTMENT_STATUS_STYLES[status] ?? "bg-line-faint text-muted";
+  const styles = APPOINTMENT_STATUS_STYLES[status] ?? "bg-slate-100 text-slate-600";
   const label = APPOINTMENT_STATUS_LABELS[status] ?? humanize(status);
   return (
     <span
@@ -38,7 +38,7 @@ export function AppointmentStatusBadge({ status }) {
 }
 
 export function PaymentStatusBadge({ status }) {
-  const styles = PAYMENT_STATUS_STYLES[status] ?? "bg-line-faint text-muted";
+  const styles = PAYMENT_STATUS_STYLES[status] ?? "bg-slate-100 text-slate-600";
   const label = PAYMENT_STATUS_LABELS[status] ?? humanize(status);
   return (
     <span

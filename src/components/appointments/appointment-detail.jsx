@@ -7,6 +7,7 @@ import Container from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 import { AppointmentStatusBadge, PaymentStatusBadge } from "./status-badges";
+import PayNowButton from "./pay-now-button";
 import { notify } from "@/lib/toast";
 import { ApiError } from "@/lib/api";
 import { cancelMyAppointment, getMyAppointment } from "@/lib/appointments-api";
@@ -242,13 +243,23 @@ export default function AppointmentDetail({ id }) {
               </div>
             ) : null}
 
-            {isConfirmed ? (
+            {isConfirmed && appointment.paymentStatus === "paid" ? (
+              <div className="mt-10 rounded-[1.5rem] border border-success/25 bg-success/5 p-7">
+                <h2 className="font-display text-2xl text-ink">Payment received.</h2>
+                <p className="mt-3 text-sm leading-7 text-muted">
+                  This appointment is confirmed and paid. Please arrive a few minutes before your slot.
+                </p>
+              </div>
+            ) : null}
+
+            {isConfirmed && appointment.paymentStatus !== "paid" ? (
               <div className="mt-10 rounded-[1.5rem] border border-success/25 bg-success/5 p-7">
                 <h2 className="font-display text-2xl text-ink">This appointment is confirmed.</h2>
                 <p className="mt-3 text-sm leading-7 text-muted">
-                  Online payment will be available in a later phase. Please arrive a few minutes before
-                  your slot.
+                  Secure your slot by paying {formatPrice(appointment.servicePrice)} online. Please arrive
+                  a few minutes before your slot either way.
                 </p>
+                <PayNowButton appointmentId={appointment.id} className="mt-6" />
               </div>
             ) : null}
 

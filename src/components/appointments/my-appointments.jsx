@@ -8,6 +8,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 import { Field, inputClasses } from "@/components/auth/fields";
 import { AppointmentStatusBadge, PaymentStatusBadge } from "./status-badges";
+import PayNowButton from "./pay-now-button";
 import { notify } from "@/lib/toast";
 import { ApiError } from "@/lib/api";
 import { cancelMyAppointment, listMyAppointments } from "@/lib/appointments-api";
@@ -237,6 +238,13 @@ export default function MyAppointments() {
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2 sm:flex-nowrap">
+                    {appointment.appointmentStatus === "confirmed" &&
+                    appointment.paymentStatus === "unpaid" ? (
+                      <PayNowButton
+                        appointmentId={appointment.id}
+                        className="px-4 py-2 text-sm"
+                      />
+                    ) : null}
                     <ButtonLink
                       href={`/dashboard/customer/appointments/${appointment.id}`}
                       variant="secondary"
