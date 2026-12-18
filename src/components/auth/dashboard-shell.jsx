@@ -9,13 +9,13 @@ const ROLE_COPY = {
     eyebrow: "Customer dashboard",
     title: "Your GlamSlot dashboard",
     description:
-      "You are securely signed in. Appointments, bookings and profile features will appear here in the next phases.",
+      "Track your bookings and appointments, update your profile, and book your next visit from here.",
   },
   admin: {
     eyebrow: "Admin dashboard",
     title: "Salon admin dashboard",
     description:
-      "You are securely signed in with administrator access. Service, appointment and user management will appear here in the next phases.",
+      "Services, appointments, users, payments and salon statistics — everything in one place.",
   },
 };
 
